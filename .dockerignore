@@ -1,0 +1,8 @@
+target/
+.git/
+.DS_Store
+*.iml
+.idea/
+.vscode/
+ml-service/venv/
+
