@@ -2,7 +2,6 @@
 
 A web-based academic prototype for prioritizing flood emergencies, planning rescue missions and coordinating limited relief resources.
 
-**NIT Warangal **
 ## Overview
 
 Flood emergencies create competing demands for limited rescue teams, boats, shelter capacity and relief supplies. Our project explores how software, object-oriented design and algorithms can support coordinated decision-making under these constraints.
