@@ -6,7 +6,7 @@ This document outlines the six gateway interfaces that establish technology-neut
 
 ## 1. RequestGateway (Emergency Reporting Module — Person 1)
 
-* **Current Implementation**: [`EmergencyRequestGatewayAdapter`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/gateway/impl/EmergencyRequestGatewayAdapter.java) (Real Adapter, not a mock).
+* **Current Implementation**: [`EmergencyRequestGatewayAdapter`](../../src/main/java/com/floodrescue/rescue/gateway/impl/EmergencyRequestGatewayAdapter.java) (Real Adapter, not a mock).
 * **Owner**: Emergency Reporting & Response Teammate (Person 1).
 
 ### Methods:
@@ -23,7 +23,7 @@ This document outlines the six gateway interfaces that establish technology-neut
 
 ## 2. ResourceGateway (Resource Management Module)
 
-* **Current Implementation**: [`MockResourceGateway`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/gateway/mock/MockResourceGateway.java) (`[DEMO DATA]`).
+* **Current Implementation**: [`MockResourceGateway`](../../src/main/java/com/floodrescue/rescue/gateway/mock/MockResourceGateway.java) (`[DEMO DATA]`).
 * **Owner**: Resource Management & Allocation Teammate.
 
 ### Methods:
@@ -49,7 +49,7 @@ This document outlines the six gateway interfaces that establish technology-neut
 
 ## 3. ShelterGateway (Shelter & Relief Logistics Module)
 
-* **Current Implementation**: [`MockShelterGateway`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/gateway/mock/MockShelterGateway.java) (`[DEMO DATA]`).
+* **Current Implementation**: [`MockShelterGateway`](../../src/main/java/com/floodrescue/rescue/gateway/mock/MockShelterGateway.java) (`[DEMO DATA]`).
 * **Owner**: Relief Logistics & Shelter Management Teammate.
 
 ### Methods:
@@ -72,7 +72,7 @@ This document outlines the six gateway interfaces that establish technology-neut
 
 ## 4. MissionGateway (Field Mission Tracking Module)
 
-* **Current Implementation**: [`InMemoryMissionGateway`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/gateway/mock/InMemoryMissionGateway.java).
+* **Current Implementation**: [`InMemoryMissionGateway`](../../src/main/java/com/floodrescue/rescue/gateway/mock/InMemoryMissionGateway.java).
 * **Owner**: Shared / Field Operations Teammate.
 
 ### Methods:
@@ -93,7 +93,7 @@ This document outlines the six gateway interfaces that establish technology-neut
 
 ## 5. SpecialCasesGateway (Special Cases & Environmental Monitoring Module)
 
-* **Current Implementation**: [`MockSpecialCasesGateway`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/gateway/mock/MockSpecialCasesGateway.java).
+* **Current Implementation**: [`MockSpecialCasesGateway`](../../src/main/java/com/floodrescue/rescue/gateway/mock/MockSpecialCasesGateway.java).
 * **Owner**: Special Cases Teammate.
 
 ### Methods:
@@ -112,7 +112,7 @@ This document outlines the six gateway interfaces that establish technology-neut
 
 ## 6. RoutePlanner (Delivery Route & Navigational Optimisation Module)
 
-* **Current Implementation**: [`DijkstraRoutePlanner`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/optimization/DijkstraRoutePlanner.java) (Real routing algorithm on a demo waterway graph topology).
+* **Current Implementation**: [`DijkstraRoutePlanner`](../../src/main/java/com/floodrescue/rescue/optimization/DijkstraRoutePlanner.java) (Real routing algorithm on a demo waterway graph topology).
 * **Owner**: Delivery Route Optimisation Teammate.
 
 ### Methods:
