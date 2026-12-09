@@ -2,10 +2,7 @@
 
 A web-based academic prototype for prioritizing flood emergencies, planning rescue missions and coordinating limited relief resources.
 
-**NIT Warangal | CS1207 Object-Oriented Programming Lab | Semester 3 | Group II-1**
-
-![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.4-green) ![Python](https://img.shields.io/badge/Python-Flask-blue) ![H2](https://img.shields.io/badge/Database-H2-blue) ![Docker](https://img.shields.io/badge/Docker-available-blue)
-
+**NIT Warangal **
 ## Overview
 
 Flood emergencies create competing demands for limited rescue teams, boats, shelter capacity and relief supplies. Our project explores how software, object-oriented design and algorithms can support coordinated decision-making under these constraints.
