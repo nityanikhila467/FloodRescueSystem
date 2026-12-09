@@ -4,7 +4,7 @@ A web-based academic prototype for prioritizing flood emergencies, planning resc
 
 **NIT Warangal | CS1207 Object-Oriented Programming Lab | Semester 3 | Group II-1**
 
-![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.4-green) ![Python](https://img.shields.io/badge/Python-Flask-blue) ![Docker](https://img.shields.io/badge/Docker-available-blue)
+![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.4-green) ![Python](https://img.shields.io/badge/Python-Flask-blue) ![H2](https://img.shields.io/badge/Database-H2-blue) ![Docker](https://img.shields.io/badge/Docker-available-blue)
 
 ## Overview
 
@@ -32,7 +32,7 @@ flowchart TD
     API --> R["Rescue and evacuation"]
     API --> S["Supply logistics"]
     E --> ML["Python Flask severity API"]
-    E --> DB[("MySQL / H2")]
+    E --> DB[("H2 in-memory database")]
     S --> DB
     R --> MEM["In-memory rescue repositories"]
     R --> G["Simulated resource and shelter gateways"]
@@ -57,7 +57,8 @@ The Java backend uses controller, service, repository and domain layers, with DT
 | --- | --- |
 | Backend | Java 21, Spring Boot 3.3.4, REST APIs |
 | Frontend | HTML5, CSS, JavaScript, Bootstrap 5 |
-| Database | MySQL 8.x, H2, Spring Data JPA, Hibernate |
+| Database | H2 (in-memory) |
+| Persistence & ORM | Spring Data JPA, Hibernate |
 | Severity service | Python, Flask |
 | Build and testing | Maven, JUnit, Mockito, Spring Boot Test |
 | Packaging | Docker |
@@ -66,14 +67,14 @@ The Java backend uses controller, service, repository and domain layers, with DT
 
 ### Prerequisites
 
-JDK 21 and Maven are required. MySQL 8.x is needed for the standard database profile; Python 3 is needed to run the separate severity service.
+JDK 21 and Maven are required. H2 is embedded, so no separate database installation is needed for the project preview. Python 3 is needed to run the separate severity service.
 
 ```bash
 git clone https://github.com/nityanikhila467/FloodRescueSystem.git
 cd FloodRescueSystem
 ```
 
-### Quick preview (no MySQL required)
+### Run locally with H2 (recommended)
 
 ```bash
 mvn spring-boot:run -Dspring-boot.run.profiles=preview
@@ -95,9 +96,9 @@ python app.py
 
 On Windows PowerShell, activate using `venv\Scripts\Activate.ps1`. The service runs on port 5001. See [service documentation](ml-service/README.md).
 
-### MySQL mode
+### Optional alternative database configuration (MySQL)
 
-Start MySQL, configure the DB_URL, DB_USERNAME and DB_PASSWORD environment variables for your local database, and run:
+The repository also contains a MySQL configuration as an alternative to H2; it is not the database used for the project preview. To use this optional profile, start MySQL, configure the DB_URL, DB_USERNAME and DB_PASSWORD environment variables for your local database, and run:
 
 ```bash
 mvn spring-boot:run
