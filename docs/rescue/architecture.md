@@ -124,7 +124,7 @@ The architecture enforces strict separation of concerns:
 
 ## 3. Integration with Person 1's Emergency Reporting Module
 
-The integration with Person 1's existing module is mediated exclusively through [`EmergencyRequestGatewayAdapter`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/gateway/impl/EmergencyRequestGatewayAdapter.java).
+The integration with Person 1's existing module is mediated exclusively through [`EmergencyRequestGatewayAdapter`](../../src/main/java/com/floodrescue/rescue/gateway/impl/EmergencyRequestGatewayAdapter.java).
 
 ```
 +---------------------------------------+
