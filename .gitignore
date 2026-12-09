@@ -40,3 +40,12 @@ ml-service/venv/
 ml-service/.venv/
 ml-service/env/
 ml-service/.env
+
+# Local environment files
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]

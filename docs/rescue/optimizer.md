@@ -1,12 +1,12 @@
 # Rescue Plan Optimizer Specification
 
-The optimization engine ([`DefaultRescuePlanOptimizer`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/optimization/DefaultRescuePlanOptimizer.java)) evaluates the cross-product of available boats, qualified rescue crews, navigable routes, and destination shelters to produce a ranked recommendation along with alternative and rejected candidate plans.
+The optimization engine ([`DefaultRescuePlanOptimizer`](../../src/main/java/com/floodrescue/rescue/optimization/DefaultRescuePlanOptimizer.java)) evaluates the cross-product of available boats, qualified rescue crews, navigable routes, and destination shelters to produce a ranked recommendation along with alternative and rejected candidate plans.
 
 ---
 
 ## 1. Stage 1: Hard Safety & Feasibility Constraints
 
-Candidate configurations violating any of the following 8 hard constraints are disqualified immediately in [`ConstraintChecker.java`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/optimization/ConstraintChecker.java):
+Candidate configurations violating any of the following 8 hard constraints are disqualified immediately in [`ConstraintChecker.java`](../../src/main/java/com/floodrescue/rescue/optimization/ConstraintChecker.java):
 
 | Constraint | Evaluation Logic | Failure Type |
 | :--- | :--- | :--- |
@@ -23,7 +23,7 @@ Candidate configurations violating any of the following 8 hard constraints are d
 
 ## 2. Stage 2: Multi-Trip Schedule Modeling
 
-When evacuee headcount exceeds watercraft capacity, [`TripSchedule`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/domain/value/TripSchedule.java) calculates required legs and total duration:
+When evacuee headcount exceeds watercraft capacity, [`TripSchedule`](../../src/main/java/com/floodrescue/rescue/domain/value/TripSchedule.java) calculates required legs and total duration:
 
 $$\text{tripsNeeded} = \left\lceil \frac{\text{totalPeople}}{\text{boatCapacity}} \right\rceil$$
 
@@ -37,14 +37,14 @@ $$\text{estimatedTotalTimeMinutes} = (2 \times \text{tripsNeeded} - 1) \times \t
 
 ## 3. Stage 3: Penalty Scoring Formula & Weights
 
-Scoring in [`PlanScore.java`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/domain/value/PlanScore.java) is **penalty-based**: a **lower score indicates higher operational suitability**.
+Scoring in [`PlanScore.java`](../../src/main/java/com/floodrescue/rescue/domain/value/PlanScore.java) is **penalty-based**: a **lower score indicates higher operational suitability**.
 
 $$\text{Total Score} = \max\Big(0.0,\; \text{TimePenalty} + \text{TripPenalty} + \text{DistancePenalty} - \text{ShelterBonus}\Big)$$
 
 ### Component Formulas & Parameters:
 1. **Response Time Penalty**:
    $$\text{TimePenalty} = \text{estimatedTotalTimeMinutes} \times 1.5 \times \text{UrgencyWeight}$$
-   * Severity Multipliers ([`PlanScoringConfig`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/optimization/PlanScoringConfig.java)):
+   * Severity Multipliers ([`PlanScoringConfig`](../../src/main/java/com/floodrescue/rescue/optimization/PlanScoringConfig.java)):
      * `CRITICAL`: **2.5**
      * `HIGH`: **1.8**
      * `MEDIUM`: **1.2**
