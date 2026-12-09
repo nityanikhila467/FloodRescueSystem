@@ -168,4 +168,4 @@ The [test suite](src/test/java/com/floodrescue/) includes controller, priority q
 | Pranavi Ivaturi | Supply and shelter allocation |
 | Nitya Nikhila | Dynamic re-planning, severity fallbacks, reprioritization and request history |
 
-Developed collaborativelyat NIT Warangal.
+Developed collaboratively at NIT Warangal.
