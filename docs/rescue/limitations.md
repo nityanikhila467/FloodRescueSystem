@@ -10,9 +10,9 @@ To enable autonomous development and testing before other teammates' modules wer
 
 | Gateway Mock | Purpose & Pre-Loaded Demo State | Teammate Action Required |
 | :--- | :--- | :--- |
-| [`MockResourceGateway`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/gateway/mock/MockResourceGateway.java) | Simulates watercraft fleet (Zodiac Swift-1, Boston Whaler Rescue-2, SeaArk Pro, Crestliner) and rescue teams (Alpha, Bravo, Charlie). Tracks availability in a concurrent map. | Resource Management teammate must implement a JPA-backed `ResourceGateway` connecting to the real equipment and personnel inventory. |
-| [`MockShelterGateway`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/gateway/mock/MockShelterGateway.java) | Simulates 4 shelters (North Civic Arena, Central High School, South Highland Complex, East Bay Center) with capacity tracking, medical facilities, and reservation locks. | Relief Logistics & Shelter Management teammate must replace with real database-backed shelter management. |
-| [`MockSpecialCasesGateway`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/gateway/mock/MockSpecialCasesGateway.java) | In-memory pub-sub event broadcaster that receives simulation triggers from the UI and notifies registered listeners (`DynamicReplanningService`). | Special Cases teammate must replace with real event feeds (e.g., IoT river gauge telemetry, GIS flood model alerts, Kafka/RabbitMQ message queues). |
+| [`MockResourceGateway`](../../src/main/java/com/floodrescue/rescue/gateway/mock/MockResourceGateway.java) | Simulates watercraft fleet (Zodiac Swift-1, Boston Whaler Rescue-2, SeaArk Pro, Crestliner) and rescue teams (Alpha, Bravo, Charlie). Tracks availability in a concurrent map. | Resource Management teammate must implement a JPA-backed `ResourceGateway` connecting to the real equipment and personnel inventory. |
+| [`MockShelterGateway`](../../src/main/java/com/floodrescue/rescue/gateway/mock/MockShelterGateway.java) | Simulates 4 shelters (North Civic Arena, Central High School, South Highland Complex, East Bay Center) with capacity tracking, medical facilities, and reservation locks. | Relief Logistics & Shelter Management teammate must replace with real database-backed shelter management. |
+| [`MockSpecialCasesGateway`](../../src/main/java/com/floodrescue/rescue/gateway/mock/MockSpecialCasesGateway.java) | In-memory pub-sub event broadcaster that receives simulation triggers from the UI and notifies registered listeners (`DynamicReplanningService`). | Special Cases teammate must replace with real event feeds (e.g., IoT river gauge telemetry, GIS flood model alerts, Kafka/RabbitMQ message queues). |
 
 ---
 
@@ -20,10 +20,10 @@ To enable autonomous development and testing before other teammates' modules wer
 
 The Rescue module's internal domain entities are currently stored in thread-safe in-memory repositories:
 
-* [`InMemoryRescuePlanRepository`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/repository/InMemoryRescuePlanRepository.java): Stores candidate, approved, and expired `RescuePlan` entities.
-* [`InMemoryRescueAssessmentRepository`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/repository/InMemoryRescueAssessmentRepository.java): Stores versioned append-only `RescueAssessment` records.
-* [`InMemoryRescueMissionRepository`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/repository/InMemoryRescueMissionRepository.java): Stores active and completed `RescueMission` entities.
-* [`InMemoryEvacuationRecordRepository`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/repository/InMemoryEvacuationRecordRepository.java): Stores individual delivery trip records.
+* [`InMemoryRescuePlanRepository`](../../src/main/java/com/floodrescue/rescue/repository/InMemoryRescuePlanRepository.java): Stores candidate, approved, and expired `RescuePlan` entities.
+* [`InMemoryRescueAssessmentRepository`](../../src/main/java/com/floodrescue/rescue/repository/InMemoryRescueAssessmentRepository.java): Stores versioned append-only `RescueAssessment` records.
+* [`InMemoryRescueMissionRepository`](../../src/main/java/com/floodrescue/rescue/repository/InMemoryRescueMissionRepository.java): Stores active and completed `RescueMission` entities.
+* [`InMemoryEvacuationRecordRepository`](../../src/main/java/com/floodrescue/rescue/repository/InMemoryEvacuationRecordRepository.java): Stores individual delivery trip records.
 
 ### Limitation:
 * All rescue plans, missions, and delivery records reside in JVM memory and are reset when the application restarts.
@@ -34,7 +34,7 @@ The Rescue module's internal domain entities are currently stored in thread-safe
 ## 3. Modeling Assumptions
 
 1. **Waterway Topology**:
-   * [`DijkstraRoutePlanner`](file:///Users/nityanikhilareddyyeragamreddy/Desktop/FloodRescueSystem/src/main/java/com/floodrescue/rescue/optimization/DijkstraRoutePlanner.java) models an unweighted/distance-weighted bidirectional waterway graph with 7 fixed nodes (`HQ_STAGING`, `ZONE_1`, `ZONE_2`, `ZONE_3`, `ZONE_4`, `SHELTER-1`, `SHELTER-2`, `SHELTER-3`) and 12 predefined edges.
+   * [`DijkstraRoutePlanner`](../../src/main/java/com/floodrescue/rescue/optimization/DijkstraRoutePlanner.java) models an unweighted/distance-weighted bidirectional waterway graph with 7 fixed nodes (`HQ_STAGING`, `ZONE_1`, `ZONE_2`, `ZONE_3`, `ZONE_4`, `SHELTER-1`, `SHELTER-2`, `SHELTER-3`) and 12 predefined edges.
    * *Assumption*: Real flood environments require dynamic polygonal GIS mesh routing with variable water depth and surface current velocity vectors.
 2. **Turnaround & Speed Buffers**:
    * Multi-trip transit times assume a static 10-minute turnaround buffer between sequential trips and uniform boat cruising speeds regardless of passenger payload.
